@@ -19,13 +19,14 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="brand/tokens.css">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      background: #0a0a0f;
-      color: #e4e4e7;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.7;
       overflow-x: hidden;
     }
@@ -64,7 +65,7 @@
       display: flex; align-items: center; gap: 10px;
       font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em;
       text-decoration: none;
-      background: linear-gradient(135deg, #0891b2, #22d3ee);
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent; color: transparent;
     }
@@ -75,12 +76,12 @@
     .nav-links { display: flex; gap: 24px; align-items: center; }
     .nav-links a {
       font-size: 0.9rem;
-      color: #a0a0a0;
+      color: var(--text-faint);
       text-decoration: none;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: #f5f5f5; }
-    .nav-links a.active { color: #22d3ee; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--accent); }
     .nav-cta {
       padding: 8px 16px;
       background: #06c755;
@@ -111,11 +112,11 @@
       border: none; cursor: pointer;
       padding: 0;
       align-items: center; justify-content: center;
-      color: #a0a0a0;
+      color: var(--text-faint);
       transition: color 0.2s;
       margin-left: 8px;
     }
-    .nav-toggle:hover { color: #e4e4e7; }
+    .nav-toggle:hover { color: var(--text); }
     .nav-toggle svg { width: 22px; height: 22px; }
     .nav-toggle .icon-close { display: none; }
     body.nav-open .nav-toggle .icon-menu { display: none; }
@@ -148,7 +149,7 @@
         padding: 14px 8px;
         font-size: 1rem;
         border-bottom: 1px solid rgba(255,255,255,0.06);
-        color: #cbcbd0;
+        color: var(--text-muted);
         display: block;
       }
       .nav-links a:last-child { border-bottom: none; }
@@ -226,7 +227,7 @@
     }
     .hero p {
       font-size: clamp(1rem, 1.6vw, 1.1rem);
-      color: #8888a0; margin-bottom: 32px;
+      color: var(--text-muted); margin-bottom: 32px;
     }
     .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
 
@@ -259,10 +260,10 @@
       border-radius: 6px;
     }
     .scenario-meta .scenario-title-inline {
-      font-size: 1.15rem; font-weight: 700; color: #f0f0f0;
+      font-size: 1.15rem; font-weight: 700; color: var(--text);
     }
     .scenario-strip .scenario-desc {
-      font-size: 0.92rem; color: #8888a0;
+      font-size: 0.92rem; color: var(--text-muted);
       margin-bottom: 20px;
       max-width: 800px;
     }
@@ -311,7 +312,7 @@
     .stat-item { text-align: left; }
     .stat-num {
       font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #4ade80, #22d3ee);
+      background: linear-gradient(135deg, #4ade80, var(--accent));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .stat-label { font-size: 0.78rem; color: #6b7280; margin-top: 2px; }
@@ -329,12 +330,12 @@
     }
     .label-green { color: #4ade80; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.2); }
     .label-blue { color: #67e8f9; background: rgba(96, 165, 250, 0.1); border: 1px solid rgba(96, 165, 250, 0.2); }
-    .label-purple { color: #22d3ee; background: rgba(167, 139, 250, 0.1); border: 1px solid rgba(167, 139, 250, 0.2); }
+    .label-purple { color: var(--accent); background: rgba(167, 139, 250, 0.1); border: 1px solid rgba(167, 139, 250, 0.2); }
     .section-title {
       font-size: clamp(1.8rem, 3.5vw, 2.6rem);
       font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px;
     }
-    .section-desc { font-size: 1.05rem; color: #8888a0; max-width: 600px; margin-bottom: 48px; }
+    .section-desc { font-size: 1.05rem; color: var(--text-muted); max-width: 600px; margin-bottom: 48px; }
 
     /* How it works */
     #how { border-top: 1px solid rgba(255,255,255,0.04); }
@@ -388,14 +389,14 @@
     .icon-blue { background: rgba(56, 130, 246, 0.12); }
     .icon-blue svg { stroke: #67e8f9; }
     .icon-purple { background: rgba(139, 92, 246, 0.12); }
-    .icon-purple svg { stroke: #22d3ee; }
+    .icon-purple svg { stroke: var(--accent); }
     .icon-cyan { background: rgba(6, 182, 212, 0.12); }
-    .icon-cyan svg { stroke: #22d3ee; }
+    .icon-cyan svg { stroke: var(--accent); }
     .icon-pink { background: rgba(236, 72, 153, 0.12); }
     .icon-pink svg { stroke: #f472b6; }
     .icon-amber { background: rgba(245, 158, 11, 0.12); }
     .icon-amber svg { stroke: #fbbf24; }
-    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: #f0f0f0; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
     .feature-card p { font-size: 0.9rem; color: #7a828c; line-height: 1.6; }
     .feature-tag {
       display: inline-block; margin-top: 12px;
@@ -419,18 +420,18 @@
     }
     .compare-table th:first-child { text-align: left; }
     .th-free { color: #4ade80; background: rgba(74, 222, 128, 0.05); }
-    .th-pro { color: #22d3ee; background: rgba(167, 139, 250, 0.05); }
+    .th-pro { color: var(--accent); background: rgba(167, 139, 250, 0.05); }
     .compare-table td {
       padding: 16px 24px; font-size: 0.9rem;
       border-bottom: 1px solid rgba(255,255,255,0.04);
       text-align: center; color: #9aa0a8;
     }
-    .compare-table td:first-child { text-align: left; color: #cbcbd0; }
+    .compare-table td:first-child { text-align: left; color: var(--text-muted); }
     .compare-table tr:last-child td { border-bottom: none; }
     .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
     .yes { color: #4ade80; font-size: 1.1rem; }
     .no { color: #4b4f57; font-size: 1.1rem; }
-    .val { color: #e4e4e7; font-weight: 600; }
+    .val { color: var(--text); font-weight: 600; }
 
     /* CTA */
     #cta { border-top: 1px solid rgba(255,255,255,0.04); }
@@ -452,7 +453,7 @@
       font-weight: 800; letter-spacing: -0.02em;
       margin-bottom: 16px; position: relative;
     }
-    .cta-box p { color: #8888a0; font-size: 1.05rem; margin-bottom: 36px; position: relative; }
+    .cta-box p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 36px; position: relative; }
     .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
     .cta-note { margin-top: 20px; font-size: 0.82rem; color: #5a616b; position: relative; }
 
@@ -468,27 +469,27 @@
       font-size: clamp(1.6rem, 2.5vw, 2.2rem);
       font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px;
     }
-    .upgrade-text p { color: #8888a0; margin-bottom: 28px; }
+    .upgrade-text p { color: var(--text-muted); margin-bottom: 28px; }
     .upgrade-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
     .upgrade-list li {
       display: flex; align-items: flex-start; gap: 12px;
-      font-size: 0.95rem; color: #cbcbd0;
+      font-size: 0.95rem; color: var(--text-muted);
     }
     .upgrade-list li::before {
-      content: '✦'; color: #22d3ee; font-size: 0.7rem; margin-top: 5px; flex-shrink: 0;
+      content: '✦'; color: var(--accent); font-size: 0.7rem; margin-top: 5px; flex-shrink: 0;
     }
     .contact-card {
       background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
       border-radius: 16px; padding: 32px;
     }
-    .contact-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; color: #f0f0f0; }
+    .contact-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; color: var(--text); }
     .contact-row {
       display: flex; align-items: center; gap: 12px;
       padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
       font-size: 0.9rem; color: #9aa0a8;
     }
     .contact-row:last-child { border-bottom: none; }
-    .contact-row svg { width: 18px; height: 18px; stroke: #22d3ee; flex-shrink: 0; }
+    .contact-row svg { width: 18px; height: 18px; stroke: var(--accent); flex-shrink: 0; }
 
     /* Footer */
     footer.site-footer {
@@ -500,14 +501,14 @@
       gap: 32px; padding-bottom: 40px;
     }
     .footer-col { display: flex; flex-direction: column; gap: 8px; }
-    .footer-brand { font-weight: 700; font-size: 1rem; color: #e4e4e7; margin-bottom: 4px; }
+    .footer-brand { font-weight: 700; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
     .footer-label {
       font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
       color: #67e8f9; margin-bottom: 8px; font-weight: 600;
     }
-    .footer-col a { color: #8888a0; transition: color 0.2s; }
-    .footer-col a:hover { color: #e4e4e7; }
-    .footer-muted { color: #6e6e78; line-height: 1.7; }
+    .footer-col a { color: var(--text-muted); transition: color 0.2s; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-muted { color: var(--text-faint); line-height: 1.7; }
     .footer-bottom {
       border-top: 1px solid rgba(255,255,255,0.04);
       padding-top: 24px; color: #555; text-align: center; font-size: 0.8rem;
@@ -552,7 +553,7 @@
     .phone {
       width: 320px; height: 640px;
       flex-shrink: 0;
-      background: #1a1a1e;
+      background: var(--bg-soft);
       border-radius: 42px;
       padding: 10px;
       box-shadow:
@@ -564,7 +565,7 @@
     .phone::before {
       content: "";
       position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
-      width: 100px; height: 24px; background: #0a0a0c; border-radius: 14px;
+      width: 100px; height: 24px; background: var(--bg); border-radius: 14px;
       z-index: 3;
     }
     .phone-screen {
@@ -581,7 +582,7 @@
       display: flex; align-items: flex-end; justify-content: space-between;
       padding-bottom: 4px;
       font-family: -apple-system, "JetBrains Mono", monospace;
-      font-size: 11px; font-weight: 700; color: #1a1a1e;
+      font-size: 11px; font-weight: 700; color: var(--bg-soft);
       background: #06c755;
     }
     .line-statusbar .sb-right { display: flex; gap: 6px; align-items: center; }
@@ -599,7 +600,7 @@
       overflow: hidden;
       border: 2px solid rgba(255,255,255,0.5);
       flex-shrink: 0;
-      background: linear-gradient(135deg, #22d3ee, #0891b2);
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
     }
     .line-avatar img {
       width: 100%; height: 100%;
@@ -644,7 +645,7 @@
     .msg.from-ai {
       align-self: flex-start;
       background: #fff;
-      color: #1a1a1e;
+      color: var(--bg-soft);
       border-top-left-radius: 4px;
     }
     .msg.from-user {
@@ -714,7 +715,7 @@
       margin-bottom: 10px;
     }
     .scenario-title {
-      font-size: 1.5rem; font-weight: 800; color: #f0f0f0;
+      font-size: 1.5rem; font-weight: 800; color: var(--text);
       margin-bottom: 6px;
     }
     .scenario-desc {
@@ -729,7 +730,7 @@
       padding: 14px 16px; border-radius: 12px;
       background: rgba(255,255,255,0.03);
       border: 1px solid rgba(255,255,255,0.06);
-      color: #cbcbd0;
+      color: var(--text-muted);
       font-family: inherit; font-size: 0.88rem; font-weight: 600;
       text-align: left; cursor: pointer;
       transition: all 0.2s; display: flex; align-items: center; gap: 10px;
@@ -749,7 +750,7 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 10px;
       background: rgba(255,255,255,0.06);
-      color: #8888a0;
+      color: var(--text-muted);
       flex-shrink: 0;
     }
     .scenario-btn.active .idx {
@@ -866,7 +867,7 @@ window.addEventListener('DOMContentLoaded', function(){
           <div class="stat-item">
             <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.14em;color:#fff;background:linear-gradient(135deg,#f59e0b,#ef4444);padding:3px 10px;border-radius:5px;display:inline-block;margin-bottom:6px">限時加碼</div>
             <div class="stat-num" style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
-              <s style="color:#71717a;font-size:0.55em;font-weight:600">50</s>
+              <s style="color:var(--text-faint);font-size:0.55em;font-weight:600">50</s>
               <span style="color:#fbbf24">→</span>
               <span style="background:linear-gradient(135deg,#fbbf24,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent">100 次</span>
             </div>
@@ -919,7 +920,7 @@ window.addEventListener('DOMContentLoaded', function(){
       </div>
       <p class="scenario-desc" id="scenarioDesc">老闆隨口問,AI 從公司資料抓明細回答。不用開 ERP、不用找 Excel。</p>
       <div class="scenario-list" id="scenarioList"></div>
-      <p style="margin-top:16px;font-size:0.78rem;color:#6e6e78;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;">※ 對話為示範內容,實際 AI 回應依貴公司匯入之知識庫、ERP、歷史紀錄而定。</p>
+      <p style="margin-top:16px;font-size:0.78rem;color:var(--text-faint);font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;">※ 對話為示範內容,實際 AI 回應依貴公司匯入之知識庫、ERP、歷史紀錄而定。</p>
     </div>
   </div>
 </section>
@@ -1105,7 +1106,7 @@ window.addEventListener('DOMContentLoaded', function(){
         <tr><td>群組支援</td><td class="yes">✓</td><td class="yes">✓</td></tr>
         <tr><td>Web 管理後台</td><td class="yes">✓</td><td class="yes">✓</td></tr>
         <tr><td>公司知識庫（RAG）</td><td class="val">Admin 管理</td><td class="val">Admin 管理 + 自動同步</td></tr>
-        <tr><td>每日 AI 對話次數</td><td class="val"><s style="color:#71717a">50</s> 100 次 / 人 (14 天)</td><td class="val">無限制</td></tr>
+        <tr><td>每日 AI 對話次數</td><td class="val"><s style="color:var(--text-faint)">50</s> 100 次 / 人 (14 天)</td><td class="val">無限制</td></tr>
         <tr><td>Google Drive 同步</td><td class="no">—</td><td class="yes">✓</td></tr>
         <tr><td>ERP / 庫存管理</td><td class="no">—</td><td class="yes">✓</td></tr>
         <tr><td>多平台（LINE + Telegram）</td><td class="no">—</td><td class="yes">✓</td></tr>
@@ -1113,7 +1114,7 @@ window.addEventListener('DOMContentLoaded', function(){
         <tr><td>專屬 AI 員工角色設計</td><td class="no">—</td><td class="yes">✓</td></tr>
         <tr><td>FDE 工程師現場導入</td><td class="no">—</td><td class="yes">✓</td></tr>
         <tr><td>Admin 儀表板（用戶統計、AI 日誌）</td><td class="no">—</td><td class="yes">✓</td></tr>
-        <tr><td>費用</td><td class="val" style="color:#4ade80;">免費</td><td class="val" style="color:#22d3ee;"><a href="pricing.html#ctos-lite" style="color:#22d3ee;border-bottom:1px solid rgba(167,139,250,0.3);">月費制 · 查看方案</a></td></tr>
+        <tr><td>費用</td><td class="val" style="color:#4ade80;">免費</td><td class="val" style="color:var(--accent);"><a href="pricing.html#ctos-lite" style="color:var(--accent);border-bottom:1px solid rgba(167,139,250,0.3);">月費制 · 查看方案</a></td></tr>
       </tbody>
     </table>
   </div>
@@ -1133,7 +1134,7 @@ window.addEventListener('DOMContentLoaded', function(){
         <a href="#upgrade" class="btn btn-outline">了解企業完整版 →</a>
         <a href="pricing.html#ctos-lite" class="btn btn-outline">查看方案價格 →</a>
       </div>
-      <p class="cta-note">14 天免費 · <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;vertical-align:middle"><span style="font-size:0.7em;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ef4444);padding:2px 8px;border-radius:5px">限時</span><s style="color:#71717a">每日 50</s><span style="color:#fbbf24;font-weight:700">→</span><span style="background:linear-gradient(135deg,#fbbf24,#f97316);color:#fff;font-weight:800;padding:2px 10px;border-radius:6px">100 次</span></span> · 不需信用卡</p>
+      <p class="cta-note">14 天免費 · <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;vertical-align:middle"><span style="font-size:0.7em;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ef4444);padding:2px 8px;border-radius:5px">限時</span><s style="color:var(--text-faint)">每日 50</s><span style="color:#fbbf24;font-weight:700">→</span><span style="background:linear-gradient(135deg,#fbbf24,#f97316);color:#fff;font-weight:800;padding:2px 10px;border-radius:6px">100 次</span></span> · 不需信用卡</p>
     </div>
   </div>
 </section>
@@ -1215,7 +1216,7 @@ window.addEventListener('DOMContentLoaded', function(){
   </div>
   <div class="container" style="display:flex;gap:14px;justify-content:center;padding:16px 24px 20px;border-top:1px solid rgba(255,255,255,0.04);">
     <a href="https://www.facebook.com/1143490635504625" target="_blank" rel="noreferrer" aria-label="Facebook"
-       style="width:40px;height:40px;border-radius:50%;background:rgba(56,130,246,.12);display:grid;place-items:center;color:#22d3ee;transition:transform .15s">
+       style="width:40px;height:40px;border-radius:50%;background:rgba(56,130,246,.12);display:grid;place-items:center;color:var(--accent);transition:transform .15s">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
     </a>
     <a href="https://line.me/R/ti/p/@285fjkky" target="_blank" rel="noreferrer" aria-label="LINE"
